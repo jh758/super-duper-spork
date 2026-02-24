@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>휴머노이드 로봇 현주소 2025-2026 · Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#faf8f8; --bg2:#f5f0f0; --surface:#ffffff; --surface2:#fdf4f4;
+  --border:#e8d5d5; --border2:#d4b8b8;
+  --accent:#c0282a; --accent2:#d9502e; --accent3:#8c3520; --accent4:#c73050;
+  --text:#1a0a0a; --text-muted:#6b3a3a; --text-dim:#c0a0a0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* ── HERO ── */
+.hero{position:relative;padding:64px 40px 48px;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 100% 60% at 50% -5%,rgba(192,40,42,.07) 0%,transparent 65%),
+             radial-gradient(ellipse 60% 40% at 80% 60%,rgba(217,80,46,.04) 0%,transparent 60%),
+             linear-gradient(180deg,#ffeaea 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--border);}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(192,40,42,.04) 60px),
+                   repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(192,40,42,.04) 60px);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);background:rgba(200,48,47,.1);border:1px solid rgba(200,48,47,.3);padding:6px 16px;border-radius:999px;margin-bottom:28px;}
+.hero-eyebrow::before{content:'●';font-size:6px;animation:blink 1.5s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-size:clamp(32px,5.5vw,60px);font-weight:900;line-height:1.12;letter-spacing:-1.5px;margin-bottom:18px;}
+.hero h1 .hl{color:var(--accent);} .hero h1 .hl2{color:var(--accent2);}
+.hero-desc{font-size:15px;color:var(--text-muted);line-height:1.8;max-width:600px;margin:0 auto 44px;font-weight:300;}
+.stats-row{display:flex;justify-content:center;flex-wrap:wrap;gap:0;max-width:900px;margin:0 auto;}
+.stat-box{flex:1 1 160px;padding:22px 18px;background:var(--surface);border:1px solid var(--border);text-align:center;animation:riseUp .7s cubic-bezier(.16,1,.3,1) both;}
+.stat-box:not(:last-child){border-right:none;} .stat-box:first-child{border-radius:8px 0 0 8px;} .stat-box:last-child{border-radius:0 8px 8px 0;}
+.stat-val{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--accent);line-height:1;display:block;}
+.stat-unit{font-size:14px;color:var(--text-muted);} .stat-lbl{font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+@keyframes riseUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1220px;margin:0 auto;padding:48px 28px;display:grid;gap:22px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.col-full{grid-column:1/-1;}
+@media(max-width:780px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;position:relative;overflow:hidden;animation:riseUp .7s ease both;}
+.card-glow{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);border-radius:12px 12px 0 0;}
+.card-glow.green{background:linear-gradient(90deg,var(--accent3),transparent);}
+.card-glow.orange{background:linear-gradient(90deg,var(--accent4),transparent);}
+.card-glow.purple{background:linear-gradient(90deg,var(--accent2),transparent);}
+.section-label{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border2);}
+.card-title{font-size:17px;font-weight:700;margin-bottom:18px;line-height:1.4;}
+
+/* ── BADGES ── */
+.badge{font-size:10px;padding:2px 9px;border-radius:3px;font-family:'Space Mono',monospace;font-weight:700;}
+.b-blue{background:rgba(192,40,42,.08);color:#b02020;border:1px solid rgba(192,40,42,.22);}
+.b-purple{background:rgba(217,80,46,.08);color:#a83818;border:1px solid rgba(217,80,46,.22);}
+.b-green{background:rgba(140,53,32,.08);color:#7a2e10;border:1px solid rgba(140,53,32,.22);}
+.b-orange{background:rgba(199,48,80,.08);color:#9a2038;border:1px solid rgba(199,48,80,.22);}
+.b-kr{background:rgba(192,40,42,.1);color:#9a1e1e;border:1px solid rgba(192,40,42,.28);}
+
+/* ══════════════════════════════
+   ① TRL 섹션 + TOOLTIP
+══════════════════════════════ */
+.trl-wrap{display:flex;flex-direction:column;gap:18px;}
+.trl-row-item{position:relative;}
+.trl-name{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.trl-robot{font-size:14px;font-weight:600;}
+.trl-score{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);background:rgba(200,48,47,.12);border:1px solid rgba(200,48,47,.25);padding:2px 10px;border-radius:4px;}
+
+.trl-bar-bg{height:10px;background:var(--border);border-radius:99px;overflow:visible;position:relative;cursor:pointer;}
+.trl-bar-fill{height:100%;border-radius:99px;animation:growW 1.2s cubic-bezier(.16,1,.3,1) both;animation-delay:.4s;transition:filter .2s;}
+.trl-bar-bg:hover .trl-bar-fill{filter:brightness(1.25);}
+@keyframes growW{from{width:0}to{width:var(--w)}}
+
+/* Tooltip */
+.trl-tooltip{
+  position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  background:#fff8f8;border:1px solid rgba(192,40,42,.3);border-radius:8px;
+  padding:12px 16px;width:280px;z-index:100;pointer-events:none;
+  opacity:0;transition:opacity .2s;font-size:12px;line-height:1.7;color:var(--text-muted);
+  box-shadow:0 8px 28px rgba(192,40,42,.14);
+}
+.trl-tooltip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff8f8;}
+.trl-bar-bg:hover .trl-tooltip{opacity:1;}
+.trl-tooltip-title{font-weight:700;color:var(--accent);margin-bottom:6px;font-size:13px;}
+.trl-note{font-size:11px;color:var(--text-dim);margin-top:5px;}
+
+/* ══════════════════════════════
+   ② 국가 필터 버튼
+══════════════════════════════ */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.filter-btn{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;
+  padding:7px 16px;border-radius:6px;border:1px solid var(--border2);
+  background:var(--surface2);color:var(--text-muted);cursor:pointer;
+  transition:all .2s;user-select:none;
+}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent);}
+.filter-btn.active{background:rgba(192,40,42,.1);border-color:var(--accent);color:var(--accent);font-weight:700;}
+.filter-btn.active.cn{background:rgba(140,53,32,.08);border-color:var(--accent3);color:var(--accent3);}
+.filter-btn.active.kr{background:rgba(199,48,80,.08);border-color:var(--accent4);color:var(--accent4);}
+.filter-btn.active.de{background:rgba(217,80,46,.08);border-color:var(--accent2);color:var(--accent2);}
+.filter-btn.active.no{background:rgba(192,40,42,.06);border-color:#b04040;color:#b04040;}
+
+.company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+
+/* ══════════════════════════════
+   회사 카드 (클릭 → 모달)
+══════════════════════════════ */
+.co-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:18px;
+  cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;
+  position:relative;
+}
+.co-card:hover{border-color:rgba(200,48,47,.5);transform:translateY(-3px);box-shadow:0 8px 24px rgba(192,40,42,.12);}
+.co-card.hidden{display:none;}
+.co-click-hint{position:absolute;top:12px;right:12px;font-size:9px;color:var(--text-dim);font-family:'Space Mono',monospace;letter-spacing:1px;}
+.co-card:hover .co-click-hint{color:var(--accent);}
+
+.co-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;}
+.co-flag{font-size:24px;flex-shrink:0;}
+.co-name{font-size:15px;font-weight:700;line-height:1.3;}
+.co-country{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.co-robot{font-size:12px;color:var(--accent);font-family:'Space Mono',monospace;margin-top:4px;}
+.co-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.co-desc{font-size:12px;color:var(--text-muted);line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* ══════════════════════════════
+   모달
+══════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:#ffffff;border:1px solid var(--border);border-radius:16px;
+  max-width:560px;width:100%;max-height:90vh;overflow-y:auto;
+  padding:32px;position:relative;
+  transform:scale(.95) translateY(20px);transition:transform .25s;
+  box-shadow:0 20px 60px rgba(192,40,42,.14);
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-top-bar{height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;margin-bottom:24px;}
+.modal-close{position:absolute;top:20px;right:20px;width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;}
+.modal-close:hover{background:rgba(192,40,42,.1);border-color:var(--accent);color:var(--accent);}
+.modal-flag{font-size:40px;margin-bottom:12px;display:block;}
+.modal-name{font-size:24px;font-weight:900;margin-bottom:4px;}
+.modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:6px;}
+.modal-robot{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:16px;}
+.modal-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;}
+.modal-divider{height:1px;background:var(--border);margin:16px 0;}
+.modal-section-title{font-size:11px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:10px;}
+.modal-desc{font-size:13px;color:var(--text-muted);line-height:1.9;}
+.modal-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+.modal-stat{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;}
+.modal-stat-val{font-family:'Space Mono',monospace;font-size:15px;color:var(--accent);font-weight:700;}
+.modal-stat-lbl{font-size:10px;color:var(--text-dim);margin-top:4px;}
+
+/* ══════════════════════════════
+   도입사례 / 챌린지 / 기술 섹션 (기존 스타일)
+══════════════════════════════ */
+.country-list{display:flex;flex-direction:column;gap:12px;}
+.country-item{display:grid;grid-template-columns:28px 120px 1fr 60px;align-items:center;gap:12px;}
+.c-flag{font-size:20px;} .c-name{font-size:13px;font-weight:600;}
+.c-bar-bg{height:6px;background:var(--border);border-radius:99px;overflow:hidden;}
+.c-bar-fill{height:100%;border-radius:99px;animation:growW 1s cubic-bezier(.16,1,.3,1) both;animation-delay:.5s;}
+.c-pct{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);text-align:right;}
+
+.case-list{display:flex;flex-direction:column;gap:12px;}
+.case-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;transition:border-color .2s;}
+.case-item:hover{border-color:rgba(240,160,48,.4);}
+.case-icon{width:38px;height:38px;background:rgba(200,48,47,.1);border:1px solid rgba(200,48,47,.25);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.case-co{font-size:11px;color:var(--accent3);font-family:'Space Mono',monospace;margin-bottom:3px;}
+.case-title{font-size:13px;font-weight:700;margin-bottom:4px;}
+.case-desc{font-size:12px;color:var(--text-muted);line-height:1.7;}
+
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tech-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;transition:border-color .2s;}
+.tech-item:hover{border-color:rgba(232,96,63,.4);}
+.tech-icon{font-size:22px;margin-bottom:8px;} .tech-name{font-size:13px;font-weight:700;margin-bottom:4px;} .tech-desc{font-size:11px;color:var(--text-muted);line-height:1.7;}
+
+.challenge-list{display:flex;flex-direction:column;gap:14px;}
+.ch-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.ch-label{font-size:13px;font-weight:600;} .ch-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent4);}
+.ch-bar-bg{height:5px;background:var(--border);border-radius:99px;overflow:hidden;}
+.ch-bar-fill{height:100%;border-radius:99px;animation:growW 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:.4s;}
+.ch-note{font-size:11px;color:var(--text-dim);margin-top:4px;line-height:1.6;}
+
+.timeline{position:relative;padding-left:26px;}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--accent),var(--border));}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:'';position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(200,48,47,.25);}
+.tl-item.hot::before{background:var(--accent3);box-shadow:0 0 0 3px rgba(240,160,48,.25);}
+.tl-year{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);margin-bottom:4px;letter-spacing:1px;}
+.tl-item.hot .tl-year{color:var(--accent3);}
+.tl-text{font-size:12.5px;color:var(--text-muted);line-height:1.8;}
+.tl-text strong{color:var(--text);}
+
+.forecast-bars{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:10px;margin-bottom:12px;}
+.fb-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.fb-val{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);white-space:nowrap;}
+.fb-bar{width:100%;border-radius:4px 4px 0 0;animation:growH 1s cubic-bezier(.16,1,.3,1) both;animation-delay:.3s;min-height:4px;}
+@keyframes growH{from{height:0}to{height:var(--h)}}
+.fb-year{font-size:10px;color:var(--text-dim);}
+
+/* ══════════════════════════════
+   ③ 퀴즈 섹션
+══════════════════════════════ */
+.quiz-section{margin-top:0;}
+.quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.quiz-prog-bar-bg{flex:1;height:4px;background:var(--border);border-radius:99px;overflow:hidden;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .5s ease;}
+.quiz-prog-text{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);white-space:nowrap;}
+
+.quiz-q{font-size:16px;font-weight:700;line-height:1.6;margin-bottom:20px;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;}
+.quiz-opt{
+  background:#fdf7f7;border:1px solid var(--border);border-radius:8px;
+  padding:14px 18px;cursor:pointer;font-size:13px;line-height:1.6;color:var(--text-muted);
+  transition:all .2s;text-align:left;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);color:var(--text);background:rgba(192,40,42,.05);}
+.quiz-opt.correct{background:rgba(34,139,34,.1);border-color:#3a8a3a;color:#2a6a2a;}
+.quiz-opt.wrong{background:rgba(192,40,42,.08);border-color:#c08080;color:#903030;}
+.quiz-opt:disabled{cursor:default;}
+
+.quiz-feedback{margin-top:16px;padding:14px 18px;border-radius:8px;font-size:13px;line-height:1.7;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.correct{background:rgba(34,139,34,.08);border:1px solid #3a8a3a;color:#2a6a2a;}
+.quiz-feedback.wrong{background:rgba(192,40,42,.07);border:1px solid #d09090;color:#903030;}
+
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;}
+.quiz-btn{font-family:'Space Mono',monospace;font-size:12px;padding:10px 22px;border-radius:6px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.quiz-btn:hover{background:rgba(200,48,47,.12);}
+.quiz-btn:disabled{opacity:.3;cursor:default;}
+.quiz-score-badge{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-muted);}
+
+.quiz-result{text-align:center;padding:20px 0;}
+.quiz-result-score{font-family:'Space Mono',monospace;font-size:52px;font-weight:700;color:var(--accent);line-height:1;}
+.quiz-result-total{font-size:20px;color:var(--text-muted);}
+.quiz-result-msg{font-size:15px;color:var(--text-muted);margin:16px 0 24px;line-height:1.7;}
+.quiz-restart{font-family:'Space Mono',monospace;font-size:12px;padding:12px 28px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:rgba(200,48,47,.1);cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.quiz-restart:hover{background:rgba(200,48,47,.2);}
+
+/* ── KOREA FOCUS ── */
+.korea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:700px){.korea-grid{grid-template-columns:1fr;}}
+
+/* footer */
+.footer{text-align:center;padding:28px 20px;border-top:1px solid var(--border);font-size:10.5px;color:var(--text-dim);font-family:'Space Mono',monospace;letter-spacing:.5px;}
+</style>
+</head>
+<body>
+
+<!-- ════════ HERO ════════ -->
+<div class="hero">
+  <div class="hero-eyebrow">2025–2026 Interactive Report</div>
+  <h1><span class="hl">휴머노이드 로봇</span><br><span class="hl2">현주소</span> 리포트</h1>
+  <p class="hero-desc">기술 수준 · 주요 업체 · 국가별 경쟁 · 실제 도입 사례까지<br>글로벌 휴머노이드 로봇 산업의 현재를 한눈에<br><span style="font-size:12px;color:var(--accent);">💡 카드 클릭 · 바 호버 · 필터 · 퀴즈 등 인터랙션을 즐겨보세요</span></p>
+  <div class="stats-row">
+    <div class="stat-box" style="animation-delay:.05s"><span class="stat-val">$2.5<span class="stat-unit">B</span></span><div class="stat-lbl">2024년 벤처캐피털<br>투자 유치액</div></div>
+    <div class="stat-box" style="animation-delay:.1s"><span class="stat-val">$15<span class="stat-unit">B</span></span><div class="stat-lbl">2030년 예상<br>시장 규모</div></div>
+    <div class="stat-box" style="animation-delay:.15s"><span class="stat-val">39<span class="stat-unit">%</span></span><div class="stat-lbl">연평균 성장률<br>(CAGR ~2030)</div></div>
+    <div class="stat-box" style="animation-delay:.2s"><span class="stat-val">61<span class="stat-unit">%</span></span><div class="stat-lbl">중국 신모델<br>공개 비중</div></div>
+    <div class="stat-box" style="animation-delay:.25s"><span class="stat-val">$38<span class="stat-unit">B</span></span><div class="stat-lbl">2035년 예상<br>시장 규모</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ① TRL 바 + 호버 툴팁 -->
+  <div class="card col-full" style="animation-delay:.1s">
+    <div class="card-glow"></div>
+    <div class="section-label">TECHNOLOGY READINESS · 바에 마우스를 올려보세요</div>
+    <div class="card-title">주요 로봇 기술 성숙도 (TRL) — hover로 상세 보기</div>
+    <div class="grid-2">
+      <div class="trl-wrap">
+        <!-- TRL items with tooltip -->
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇺🇸 Agility Digit</span><span class="trl-score">TRL 8~9</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:90%;background:linear-gradient(90deg,#c8302f,#e84060)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇺🇸 Agility Robotics — Digit</div>물류 특화 이족보행 로봇. GXO 물류창고(조지아)와 Toyota 캐나다 공장에 상용 투입. 세계 최초 RaaS(Robot-as-a-Service) 계약 체결. 역관절 다리 구조로 좁은 공간 최적화. 오리건 공장 연 1만대 양산 목표.</div>
+          </div>
+          <div class="trl-note">GXO 창고·Toyota Canada 공장 실투입. 세계 최초 RaaS 계약</div>
+        </div>
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇺🇸 Figure 02 / 03</span><span class="trl-score">TRL 7~8</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:78%;background:linear-gradient(90deg,#c8302f,#e84060)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇺🇸 Figure AI — Figure 02/03</div>BMW 스파턴버그 공장 파일럿 성공. 2025년 5월 20시간 연속 가동 달성. Figure 03: 2.3kWh 배터리, 5시간 구동. Microsoft·Nvidia·OpenAI·Bezos 투자. $39.5B 밸류에이션 추진 중.</div>
+          </div>
+          <div class="trl-note">BMW 파일럿. 20시간 연속 가동 (2025.5)</div>
+        </div>
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇺🇸 Boston Dynamics Atlas</span><span class="trl-score">TRL 7~8</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:78%;background:linear-gradient(90deg,#e8603f,#c8302f)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇺🇸 Boston Dynamics — Atlas (Electric)</div>30년+ 연구. 2024년 완전 전동화. 56 DoF, 50kg 리프팅. CES 2026에서 양산 버전 공개. Hyundai RMAC·Google DeepMind 2026 공급 확정. 추정가 ~$140K.</div>
+          </div>
+          <div class="trl-note">완전 전동화(2024). CES 2026 양산 공개</div>
+        </div>
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇺🇸 Tesla Optimus</span><span class="trl-score">TRL 6~7</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:65%;background:linear-gradient(90deg,#c8302f,#e8603f)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇺🇸 Tesla — Optimus Gen 2/3</div>57kg, 40 DoF, 11 DoF/hand. Tesla FSD 신경망 재활용. 2025년 수백대 내부 배포. Gen 3 설계 재조정 중(2025 하반기). 목표 가격 $20~30K. Elon Musk: "Tesla 최대 사업".</div>
+          </div>
+          <div class="trl-note">공장 내부 배포 중. Gen 3 재설계 진행</div>
+        </div>
+      </div>
+      <div class="trl-wrap">
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇨🇳 Unitree G1/H1</span><span class="trl-score">TRL 7</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:70%;background:linear-gradient(90deg,#f0a030,#e8603f)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇨🇳 Unitree Robotics — G1/H1</div>G1 130cm, $16K — 세계 최저가 양산 휴머노이드. 2026년 춘제 CCTV 쿵후 공연 화제. 2025년 약 5,500대 출하, 2026년 1~2만대 목표. 연구자·개발자 플랫폼으로 글로벌 확산 중.</div>
+          </div>
+          <div class="trl-note">$16K 최저가. 2026년 1~2만대 출하 목표</div>
+        </div>
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇨🇳 UBTECH Walker S</span><span class="trl-score">TRL 7~8</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:74%;background:linear-gradient(90deg,#f0a030,#c8302f)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇨🇳 UBTECH — Walker S/S2</div>BYD·동펑 자동차 공장 실전 투입. 중국 최초 상장 휴머노이드 기업. 국경 순찰 계약 $37M. Walker S2로 2세대 진화. 다관절 손 포함 풀바디 제어.</div>
+          </div>
+          <div class="trl-note">BYD·동펑 공장 실투입. $37M 국경 순찰 계약</div>
+        </div>
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇰🇷 Rainbow Robotics RB-Y1</span><span class="trl-score">TRL 6~7</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:62%;background:linear-gradient(90deg,#e84060,#c8302f)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇰🇷 레인보우로보틱스 — RB-Y1</div>KAIST 휴보랩 창업(2011). 삼성이 2024년 최대주주 편입. 모바일 양팔 휴머노이드. 시총 8.5조원. VLA 기반 동작 성공률 95%. CJ대한통운 MOU. 2026년 양산 모델 출시 예정.</div>
+          </div>
+          <div class="trl-note">삼성 자회사 편입(2024). 2026 양산 예정</div>
+        </div>
+        <div class="trl-row-item">
+          <div class="trl-name"><span class="trl-robot">🇳🇴 1X NEO Gamma</span><span class="trl-score">TRL 5~6</span></div>
+          <div class="trl-bar-bg">
+            <div class="trl-bar-fill" style="--w:52%;background:linear-gradient(90deg,#f7c94f,#ff6b35)"></div>
+            <div class="trl-tooltip"><div class="trl-tooltip-title">🇳🇴 1X Technologies — NEO Gamma</div>가정용 휴머노이드 최초 대규모 시도. 2025년 수백~수천 가정 베타 테스트. 안전 최우선 설계 원칙. 2026년 정식 배송 예정. 일상 가사 보조 특화.</div>
+          </div>
+          <div class="trl-note">가정용 최초 시도. 2026 배송 예정</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--border);">
+      <span style="font-size:11px;color:var(--text-dim);">TRL 9 = 완전 상용화</span>
+      <span style="font-size:11px;color:var(--text-dim);">TRL 7~8 = 파일럿/초기 상용화</span>
+      <span style="font-size:11px;color:var(--text-dim);">TRL 5~6 = 실증 단계</span>
+      <span style="font-size:11px;color:var(--text-dim);">TRL 1~4 = 연구/개발</span>
+    </div>
+  </div>
+
+  <!-- ② 국가 필터 + 업체 카드 클릭 모달 -->
+  <div class="card col-full" style="animation-delay:.15s">
+    <div class="card-glow purple"></div>
+    <div class="section-label">KEY PLAYERS · 카드를 클릭하면 상세정보, 버튼으로 국가 필터</div>
+    <div class="card-title">주요 업체별 현황</div>
+
+    <!-- 필터 버튼 -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all" onclick="filterCompanies('all',this)">🌍 전체</button>
+      <button class="filter-btn" data-filter="us" onclick="filterCompanies('us',this)">🇺🇸 미국</button>
+      <button class="filter-btn cn" data-filter="cn" onclick="filterCompanies('cn',this)">🇨🇳 중국</button>
+      <button class="filter-btn kr" data-filter="kr" onclick="filterCompanies('kr',this)">🇰🇷 한국</button>
+      <button class="filter-btn de" data-filter="de" onclick="filterCompanies('de',this)">🇩🇪 독일</button>
+      <button class="filter-btn no" data-filter="no" onclick="filterCompanies('no',this)">🇳🇴 노르웨이</button>
+    </div>
+
+    <div class="company-grid" id="companyGrid">
+      <!-- Tesla -->
+      <div class="co-card" data-country="us" onclick="openModal('tesla')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇺🇸</div><div><div class="co-name">Tesla</div><div class="co-country">미국 · 대량 생산 지향</div><div class="co-robot">Optimus Gen 2/3</div></div></div>
+        <div class="co-badges"><span class="badge b-blue">FSD 기반 AI</span><span class="badge b-orange">목표 $20~30K</span><span class="badge b-purple">자체 액추에이터</span></div>
+        <div class="co-desc">57kg, 40 DoF. Tesla FSD 신경망 재활용. 2025년 수백대 내부 배포 후 Gen 3 재설계 중. Elon Musk: "Tesla 최대 사업".</div>
+      </div>
+      <!-- Boston Dynamics -->
+      <div class="co-card" data-country="us" onclick="openModal('bd')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇺🇸</div><div><div class="co-name">Boston Dynamics</div><div class="co-country">미국 · 현대차 자회사</div><div class="co-robot">Atlas (Electric)</div></div></div>
+        <div class="co-badges"><span class="badge b-blue">30년+ 연구</span><span class="badge b-purple">56 DoF</span><span class="badge b-green">CES 2026 양산</span></div>
+        <div class="co-desc">2024년 완전 전동화. 50kg 리프팅, 백플립. CES 2026 양산 버전 공개. Hyundai·DeepMind 공급 확정.</div>
+      </div>
+      <!-- Figure AI -->
+      <div class="co-card" data-country="us" onclick="openModal('figure')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇺🇸</div><div><div class="co-name">Figure AI</div><div class="co-country">미국 · 산업 범용</div><div class="co-robot">Figure 02 / 03</div></div></div>
+        <div class="co-badges"><span class="badge b-blue">OpenAI 파트너</span><span class="badge b-purple">$700M+ 조달</span><span class="badge b-orange">BMW 파일럿</span></div>
+        <div class="co-desc">Microsoft·Nvidia·OpenAI·Bezos 투자. BMW 파일럿 성공. Figure 03: 2.3kWh, 5시간 구동.</div>
+      </div>
+      <!-- Agility -->
+      <div class="co-card" data-country="us" onclick="openModal('agility')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇺🇸</div><div><div class="co-name">Agility Robotics</div><div class="co-country">미국 · 물류 특화</div><div class="co-robot">Digit</div></div></div>
+        <div class="co-badges"><span class="badge b-green">RaaS 선구자</span><span class="badge b-blue">역관절 다리</span><span class="badge b-orange">GXO·Toyota</span></div>
+        <div class="co-desc">역관절 이족보행. GXO 창고·Toyota 공장 상용 투입. 세계 최초 RaaS 계약. 연 1만대 양산 목표.</div>
+      </div>
+      <!-- Apptronik -->
+      <div class="co-card" data-country="us" onclick="openModal('apptronik')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇺🇸</div><div><div class="co-name">Apptronik</div><div class="co-country">미국 · 산업 협업</div><div class="co-robot">Apollo</div></div></div>
+        <div class="co-badges"><span class="badge b-blue">$935M+ Series A</span><span class="badge b-purple">NASA 출신</span><span class="badge b-green">Mercedes 파트너</span></div>
+        <div class="co-desc">2026년 2월 $520M 추가 조달. NASA 출신 팀. Mercedes-Benz·GXO 파일럿. 양산 가속 중.</div>
+      </div>
+      <!-- Unitree -->
+      <div class="co-card" data-country="cn" onclick="openModal('unitree')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇨🇳</div><div><div class="co-name">Unitree Robotics</div><div class="co-country">중국 · 저가 시장 파괴</div><div class="co-robot">G1 / H1</div></div></div>
+        <div class="co-badges"><span class="badge b-green">$16K 최저가</span><span class="badge b-blue">연구 플랫폼</span><span class="badge b-purple">2026 1~2만대</span></div>
+        <div class="co-desc">G1 $16K — 세계 최저가 양산 휴머노이드. 2026 춘제 쿵후 공연. 연구자 플랫폼으로 글로벌 확산.</div>
+      </div>
+      <!-- UBTECH -->
+      <div class="co-card" data-country="cn" onclick="openModal('ubtech')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇨🇳</div><div><div class="co-name">UBTECH Robotics</div><div class="co-country">중국 · 산업 투입</div><div class="co-robot">Walker S / S2</div></div></div>
+        <div class="co-badges"><span class="badge b-purple">BYD 공장 투입</span><span class="badge b-orange">$37M 국경 계약</span><span class="badge b-green">홍콩 상장</span></div>
+        <div class="co-desc">BYD·동펑 공장 실전 투입. 중국 최초 상장 기업. 국경 순찰 $37M 계약. Walker S2로 2세대 진화.</div>
+      </div>
+      <!-- AgiBot -->
+      <div class="co-card" data-country="cn" onclick="openModal('agibot')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇨🇳</div><div><div class="co-name">AgiBot (애지봇)</div><div class="co-country">중국 · 범용 AI</div><div class="co-robot">Lingxi X2</div></div></div>
+        <div class="co-badges"><span class="badge b-green">LG·미래에셋 투자</span><span class="badge b-purple">자전거 라이딩</span><span class="badge b-blue">감정 인식 AI</span></div>
+        <div class="co-desc">자전거·킥보드 탑승 영상 바이럴. LG전자·미래에셋 투자. 28 DoF, 얼굴 감정 인식 AI 탑재.</div>
+      </div>
+      <!-- Rainbow -->
+      <div class="co-card" data-country="kr" onclick="openModal('rainbow')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇰🇷</div><div><div class="co-name">레인보우로보틱스</div><div class="co-country">한국 · 삼성 자회사</div><div class="co-robot">RB-Y1 / Hubo</div></div></div>
+        <div class="co-badges"><span class="badge b-kr">삼성 35% 인수</span><span class="badge b-blue">KAIST 창업</span><span class="badge b-green">2026 양산 예정</span></div>
+        <div class="co-desc">KAIST 휴보랩 창업(2011). 삼성 최대주주 편입(2024). VLA 성공률 95%. CJ대한통운 MOU.</div>
+      </div>
+      <!-- Robotis -->
+      <div class="co-card" data-country="kr" onclick="openModal('robotis')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇰🇷</div><div><div class="co-name">로보티즈</div><div class="co-country">한국 · 액추에이터 공급</div><div class="co-robot">AI Worker / Dynamixel</div></div></div>
+        <div class="co-badges"><span class="badge b-kr">글로벌 4위</span><span class="badge b-blue">Tesla·BD 공급</span><span class="badge b-purple">MIT 협업</span></div>
+        <div class="co-desc">다이나믹셀 — Tesla·BD·Agility·Unitree 등 글로벌 공급. MIT Physical AI 공동개발. CJ 물류 협약.</div>
+      </div>
+      <!-- Neura -->
+      <div class="co-card" data-country="de" onclick="openModal('neura')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇩🇪</div><div><div class="co-name">Neura Robotics</div><div class="co-country">독일 · 유럽 선두</div><div class="co-robot">4NE-1 / Mini</div></div></div>
+        <div class="co-badges"><span class="badge b-purple">IFA 2025 공개</span><span class="badge b-blue">Neuraverse SW</span><span class="badge b-green">유럽 유일 Top</span></div>
+        <div class="co-desc">Neuraverse 플랫폼으로 다중 환경 학습. 촉각 피부 센서. IFA 2025 베를린 쇼케이스.</div>
+      </div>
+      <!-- 1X -->
+      <div class="co-card" data-country="no" onclick="openModal('1x')">
+        <span class="co-click-hint">CLICK →</span>
+        <div class="co-header"><div class="co-flag">🇳🇴</div><div><div class="co-name">1X Technologies</div><div class="co-country">노르웨이 · 가정용</div><div class="co-robot">NEO Gamma</div></div></div>
+        <div class="co-badges"><span class="badge b-purple">가정용 선구자</span><span class="badge b-blue">$100M+ 조달</span><span class="badge b-green">2026 배송 예정</span></div>
+        <div class="co-desc">가정용 휴머노이드 최초 프리오더. 2025년 수천 가정 테스트. 안전 최우선 설계. 2026년 배송.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 국가별 + 도입 사례 -->
+  <div class="grid-2">
+    <div class="card" style="animation-delay:.2s;padding:20px;">
+      <div class="card-glow orange"></div>
+      <div class="section-label">COUNTRY RACE · 드래그로 지구를 돌려보세요</div>
+      <div class="card-title">국가별 경쟁 구도</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="position:relative;width:100%;height:280px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#e8f4ff 0%,#f0f8ff 50%,#e8f0ff 100%);border:1px solid var(--border);">
+          <canvas id="globeCanvas" style="width:100%;height:100%;cursor:grab;display:block;"></canvas>
+          <div style="position:absolute;top:8px;left:10px;font-size:9px;color:#8090b0;font-family:Space Mono,monospace;letter-spacing:1px;opacity:.7;">DRAG TO ROTATE</div>
+        </div>
+        <div id="countryPanel" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;min-height:76px;transition:all .3s;">
+          <div id="panelDefault" style="display:flex;align-items:center;justify-content:center;height:48px;color:var(--text-dim);font-size:11px;font-family:Space Mono,monospace;">
+            ↑ 지구 위 마커에 마우스를 올려보세요
+          </div>
+          <div id="panelContent" style="display:none;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span id="panelFlag" style="font-size:22px;"></span>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span id="panelName" style="font-size:15px;font-weight:700;"></span>
+                  <span id="panelTag" style="font-family:Space Mono,monospace;font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(192,40,42,.1);color:#c0282a;border:1px solid rgba(192,40,42,.2);"></span>
+                </div>
+                <div id="panelSub" style="font-size:10px;color:var(--text-muted);margin-top:2px;font-family:Space Mono,monospace;"></div>
+              </div>
+            </div>
+            <div style="height:5px;background:var(--border);border-radius:99px;margin-bottom:8px;overflow:hidden;">
+              <div id="panelBar" style="height:100%;border-radius:99px;transition:width .6s cubic-bezier(.16,1,.3,1);"></div>
+            </div>
+            <div id="panelDesc" style="font-size:11.5px;color:var(--text-muted);line-height:1.75;"></div>
+          </div>
+        </div>
+        <div id="countryChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:.22s">
+      <div class="card-glow green"></div>
+      <div class="section-label">REAL-WORLD CASES</div>
+      <div class="card-title">실제 도입 사례</div>
+      <div class="case-list">
+        <div class="case-item"><div class="case-icon">🏭</div><div><div class="case-co">BMW · Figure AI · 2024~2025</div><div class="case-title">BMW 공장 — 금속 패널 조립</div><div class="case-desc">Figure 02 시트 메탈 삽입. 속도 4배·정확도 7배 향상. 20시간 연속 가동 달성(2025.5).</div></div></div>
+        <div class="case-item"><div class="case-icon">📦</div><div><div class="case-co">GXO Logistics · Agility · 2024</div><div class="case-title">GXO 조지아 창고 — 토트 이송</div><div class="case-desc">세계 최초 인간형 로봇 상용 물류 배포. RaaS 모델. 2026년 Toyota 공장 확대.</div></div></div>
+        <div class="case-item"><div class="case-icon">🚗</div><div><div class="case-co">BYD / 동펑 · UBTECH · 2024~2025</div><div class="case-title">中 자동차 공장 — 부품 조립·이송</div><div class="case-desc">Walker S BYD·동펑 생산 라인 실전 투입. 국경 순찰 $37M 계약도 체결.</div></div></div>
+        <div class="case-item"><div class="case-icon">🔬</div><div><div class="case-co">Tesla 프리몬트 · 2024~2025</div><div class="case-title">Tesla 공장 — 배터리 셀 분류</div><div class="case-desc">Optimus Gen 2 배터리 셀 분류 자율 수행. 특정 작업 오류율 인간 신입 이하.</div></div></div>
+        <div class="case-item"><div class="case-icon">🏠</div><div><div class="case-co">1X Technologies · NEO · 2025~2026</div><div class="case-title">가정 — 가사 보조 최초 시도</div><div class="case-desc">NEO Gamma 수천 가정 베타 테스트. 가정용 휴머노이드 세계 최초 대규모 시도.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 기술 + 도전과제 -->
+  <div class="grid-2">
+    <div class="card" style="animation-delay:.25s">
+      <div class="card-glow purple"></div>
+      <div class="section-label">TECH STACK</div>
+      <div class="card-title">핵심 기술 구성요소</div>
+      <div class="tech-grid">
+        <div class="tech-item"><div class="tech-icon">🧠</div><div class="tech-name">Physical AI / VLA</div><div class="tech-desc">비전-언어-행동 모델 두뇌. NVIDIA GR00T, OpenAI. 삼성 VLA 95% 성공률.</div></div>
+        <div class="tech-item"><div class="tech-icon">⚡</div><div class="tech-name">전동 액추에이터</div><div class="tech-desc">유압→전동 전환. 로보티즈 다이나믹셀 글로벌 공급. 소형·고출력화 경쟁.</div></div>
+        <div class="tech-item"><div class="tech-icon">👁️</div><div class="tech-name">다중 모달 비전</div><div class="tech-desc">카메라·LiDAR·IMU 융합. Figure 02: 6카메라 온보드. 실시간 3D 공간 인식.</div></div>
+        <div class="tech-item"><div class="tech-icon">🔋</div><div class="tech-name">배터리 & 구동</div><div class="tech-desc">Figure 03: 2.3kWh 5시간. Tesla 전일 근무 목표. 자동 충전 도킹 진화.</div></div>
+        <div class="tech-item"><div class="tech-icon">🖐️</div><div class="tech-name">다관절 손</div><div class="tech-desc">Figure 02: 16 DoF/hand. Tesla Gen 3: 22 DoF 목표. 촉각 센서 정밀 조작.</div></div>
+        <div class="tech-item"><div class="tech-icon">🌐</div><div class="tech-name">시뮬레이션 학습</div><div class="tech-desc">NVIDIA Omniverse·Cosmos. 가상환경 수천 배 빠른 학습. 디지털 트윈 구축.</div></div>
+      </div>
+    </div>
+    <div class="card" style="animation-delay:.27s">
+      <div class="card-glow orange"></div>
+      <div class="section-label">CHALLENGES</div>
+      <div class="card-title">핵심 도전과제</div>
+      <div class="challenge-list">
+        <div class="ch-item"><div class="ch-header"><span class="ch-label">비구조화 환경 대응</span><span class="ch-pct">95%</span></div><div class="ch-bar-bg"><div class="ch-bar-fill" style="--w:95%;background:linear-gradient(90deg,#c8302f,#e8603f)"></div></div><div class="ch-note">정형화 공장 외 야외·가정 환경 실패율 급증.</div></div>
+        <div class="ch-item"><div class="ch-header"><span class="ch-label">자율성 vs 원격조종 투명성</span><span class="ch-pct">85%</span></div><div class="ch-bar-bg"><div class="ch-bar-fill" style="--w:85%;background:linear-gradient(90deg,#e84060,#c8302f)"></div></div><div class="ch-note">Tesla 행사에서 모션캡처 원격조종 논란. "자율" 기준 불명확.</div></div>
+        <div class="ch-item"><div class="ch-header"><span class="ch-label">빠른 범용 학습</span><span class="ch-pct">80%</span></div><div class="ch-bar-bg"><div class="ch-bar-fill" style="--w:80%;background:linear-gradient(90deg,#e8603f,#e84060)"></div></div><div class="ch-note">단일 반복 작업은 가능. 새 작업 즉시 습득은 미흡.</div></div>
+        <div class="ch-item"><div class="ch-header"><span class="ch-label">배터리 수명 (4~8시간 한계)</span><span class="ch-pct">70%</span></div><div class="ch-bar-bg"><div class="ch-bar-fill" style="--w:70%;background:linear-gradient(90deg,#f0a030,#c8302f)"></div></div><div class="ch-note">산업 3교대 대응엔 8~24시간 필요. 자동 도킹으로 보완 중.</div></div>
+        <div class="ch-item"><div class="ch-header"><span class="ch-label">가격 ($16K~$250K)</span><span class="ch-pct">60%</span></div><div class="ch-bar-bg"><div class="ch-bar-fill" style="--w:60%;background:linear-gradient(90deg,#c8302f,#f0a030)"></div></div><div class="ch-note">Tesla $20~30K 달성 시 게임체인저 예상.</div></div>
+        <div class="ch-item"><div class="ch-header"><span class="ch-label">안전 규격 & 인증 부재</span><span class="ch-pct">55%</span></div><div class="ch-bar-bg"><div class="ch-bar-fill" style="--w:55%;background:linear-gradient(90deg,#e8603f,#c8302f)"></div></div><div class="ch-note">국제 안전 표준 미확립. 사람과 공존 규제 프레임 부재.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 시장 전망 + 타임라인 -->
+  <div class="grid-2">
+    <!-- 왼쪽: 위아래 두 카드 -->
+    <div style="display:flex;flex-direction:column;gap:22px;">
+
+      <!-- 위: 시장 규모 전망 -->
+      <div class="card" style="animation-delay:.3s;">
+        <div class="card-glow"></div>
+        <div class="section-label">MARKET FORECAST</div>
+        <div class="card-title">글로벌 시장 규모 전망 (USD Billion)</div>
+        <div class="forecast-bars">
+          <div class="fb-col"><div class="fb-val">$1.5B</div><div class="fb-bar" style="--h:14px;background:rgba(200,48,47,.6)"></div><div class="fb-year">2025</div></div>
+          <div class="fb-col"><div class="fb-val">$4B</div><div class="fb-bar" style="--h:38px;background:rgba(200,48,47,.75)"></div><div class="fb-year">2027</div></div>
+          <div class="fb-col"><div class="fb-val">$15B</div><div class="fb-bar" style="--h:72px;background:linear-gradient(180deg,#c8302f,#e8603f)"></div><div class="fb-year">2030</div></div>
+          <div class="fb-col"><div class="fb-val">$38B</div><div class="fb-bar" style="--h:110px;background:linear-gradient(180deg,#e8603f,#c8302f)"></div><div class="fb-year">2035</div></div>
+          <div class="fb-col"><div class="fb-val">$4.7T</div><div class="fb-bar" style="--h:136px;background:linear-gradient(180deg,#f0a030,#e84060)"></div><div class="fb-year">2050*</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text-dim);line-height:1.6;">출처: MarketsandMarkets, Morgan Stanley (*2050 추정) · CAGR ~39% (2025~2030)</div>
+      </div>
+
+      <!-- 아래: DoF 개념 설명 -->
+      <div class="card" style="animation-delay:.31s;">
+        <div class="card-glow" style="background:linear-gradient(135deg,#4060c8,#20a060,transparent)"></div>
+        <div class="section-label">KEY CONCEPT</div>
+        <div class="card-title" style="margin-bottom:8px;">DoF란? — 자유도(Degrees of Freedom)</div>
+        <div style="font-size:11.5px;color:var(--text-dim);line-height:1.65;margin-bottom:14px;">
+          DoF(자유도)는 관절이 <strong style="color:var(--text-main)">독립적으로 움직일 수 있는 방향의 수</strong>입니다.
+          팔꿈치는 굽히는 방향 하나라 1 DoF, 어깨는 앞·옆·회전 모두 가능해 3 DoF.
+          숫자가 클수록 더 섬세하고 인간에 가까운 동작이 가능합니다.
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <svg width="120" height="210" viewBox="0 0 130 220" style="flex-shrink:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.2))">
+            <rect x="42" y="62" width="46" height="56" rx="8" fill="#1e2640" stroke="#4060c8" stroke-width="1.5"/>
+            <circle cx="65" cy="40" r="20" fill="#1e2640" stroke="#4060c8" stroke-width="1.5"/>
+            <circle cx="65" cy="62" r="5" fill="#f0a030" stroke="#fff" stroke-width="1"/>
+            <circle cx="42" cy="72" r="6" fill="#e84060" stroke="#fff" stroke-width="1.2"/>
+            <circle cx="88" cy="72" r="6" fill="#e84060" stroke="#fff" stroke-width="1.2"/>
+            <line x1="42" y1="72" x2="22" y2="110" stroke="#4060c8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="110" r="5" fill="#20a060" stroke="#fff" stroke-width="1"/>
+            <line x1="22" y1="110" x2="14" y2="146" stroke="#4060c8" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="14" cy="146" r="4" fill="#f0a030" stroke="#fff" stroke-width="1"/>
+            <line x1="88" y1="72" x2="108" y2="110" stroke="#4060c8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="108" cy="110" r="5" fill="#20a060" stroke="#fff" stroke-width="1"/>
+            <line x1="108" y1="110" x2="116" y2="146" stroke="#4060c8" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="116" cy="146" r="4" fill="#f0a030" stroke="#fff" stroke-width="1"/>
+            <circle cx="65" cy="118" r="5.5" fill="#f0a030" stroke="#fff" stroke-width="1"/>
+            <line x1="52" y1="118" x2="44" y2="160" stroke="#4060c8" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="44" cy="160" r="5.5" fill="#20a060" stroke="#fff" stroke-width="1"/>
+            <line x1="44" y1="160" x2="38" y2="200" stroke="#4060c8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="38" cy="200" r="4.5" fill="#e84060" stroke="#fff" stroke-width="1"/>
+            <line x1="78" y1="118" x2="86" y2="160" stroke="#4060c8" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="86" cy="160" r="5.5" fill="#20a060" stroke="#fff" stroke-width="1"/>
+            <line x1="86" y1="160" x2="92" y2="200" stroke="#4060c8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="92" cy="200" r="4.5" fill="#e84060" stroke="#fff" stroke-width="1"/>
+            <text x="72" y="61" font-size="8" fill="#f0a030" font-family="sans-serif">목 3</text>
+            <text x="2" y="71" font-size="8" fill="#e84060" font-family="sans-serif">어깨 3</text>
+            <text x="1" y="109" font-size="8" fill="#20a060" font-family="sans-serif">팔꿈치 2</text>
+            <text x="0" y="145" font-size="8" fill="#f0a030" font-family="sans-serif">손목 3</text>
+            <text x="72" y="120" font-size="8" fill="#f0a030" font-family="sans-serif">허리 3</text>
+            <text x="92" y="162" font-size="8" fill="#20a060" font-family="sans-serif">무릎 2</text>
+            <text x="96" y="202" font-size="8" fill="#e84060" font-family="sans-serif">발목 3</text>
+          </svg>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:10.5px;font-weight:700;color:var(--text-main);margin-bottom:2px;">주요 관절 DoF</div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">어깨</span><span style="color:#e84060;font-weight:700">3 DoF</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">팔꿈치</span><span style="color:#20a060;font-weight:700">2 DoF</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">손목</span><span style="color:#f0a030;font-weight:700">3 DoF</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">허리</span><span style="color:#f0a030;font-weight:700">3 DoF</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">무릎</span><span style="color:#20a060;font-weight:700">2 DoF</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">발목</span><span style="color:#e84060;font-weight:700">3 DoF</span></div>
+            <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:6px;padding-top:8px;">
+              <div style="font-size:10px;color:var(--text-dim);margin-bottom:5px;font-weight:700;">총 DoF 비교</div>
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:3px;"><span style="color:var(--text-dim)">인간</span><span style="color:var(--text-main);font-weight:700">~244</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:3px;"><span style="color:var(--text-dim)">현 최고 로봇</span><span style="color:#e84060;font-weight:700">56</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;"><span style="color:var(--text-dim)">보급형</span><span style="color:#f0a030;font-weight:700">20~30</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /왼쪽 컬럼 -->
+
+    <!-- 오른쪽: 주요 이정표 & 전망 (기존 그대로) -->
+    <div class="card" style="animation-delay:.32s">
+      <div class="card-glow green"></div>
+      <div class="section-label">TIMELINE</div>
+      <div class="card-title">주요 이정표 & 전망</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">2021</div><div class="tl-text"><strong>Tesla AI Day</strong> — Optimus 발표. 범용 로봇이 주류 담론 진입.</div></div>
+        <div class="tl-item"><div class="tl-year">2022~2023</div><div class="tl-text"><strong>Figure·Apptronik</strong> 등 대형 펀딩. 중국 40개사 신모델 공개.</div></div>
+        <div class="tl-item"><div class="tl-year">2024</div><div class="tl-text"><strong>BD 전동 Atlas 공개. Agility GXO 투입. Figure BMW 파일럿. Unitree G1 $16K. 삼성 레인보우 인수.</strong></div></div>
+        <div class="tl-item hot"><div class="tl-year">2025~2026 ★ 현재</div><div class="tl-text"><strong>Toyota RaaS 계약. K-휴머노이드 연합 1조원. CES 2026 피지컬 AI 메인. 삼성 양산 예정.</strong></div></div>
+        <div class="tl-item"><div class="tl-year">2027~2030</div><div class="tl-text">대량 양산 본격화. 가격 $10~20K대 진입. 가정용 시장 형성 시작.</div></div>
+        <div class="tl-item"><div class="tl-year">2030+</div><div class="tl-text">2050년 $4.7조 시장. 제조·돌봄 대체 본격화.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 퀴즈 섹션 -->
+  <div class="card col-full" style="animation-delay:.35s">
+    <div class="card-glow" style="background:linear-gradient(90deg,var(--accent3),var(--accent),transparent);"></div>
+    <div class="section-label">KNOWLEDGE QUIZ · 얼마나 알고 있나요?</div>
+    <div class="card-title">🧠 휴머노이드 로봇 지식 테스트 — 5문제</div>
+    <div class="quiz-section" id="quizSection">
+      <div class="quiz-progress">
+        <div class="quiz-prog-bar-bg"><div class="quiz-prog-fill" id="quizProgFill" style="width:0%"></div></div>
+        <div class="quiz-prog-text" id="quizProgText">0 / 5</div>
+      </div>
+      <div id="quizBody">
+        <div class="quiz-q" id="quizQ"></div>
+        <div class="quiz-options" id="quizOpts"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-nav">
+          <div class="quiz-score-badge" id="quizScoreBadge">점수: 0</div>
+          <button class="quiz-btn" id="quizNextBtn" onclick="nextQuestion()" disabled>다음 →</button>
+        </div>
+      </div>
+      <div id="quizResult" class="quiz-result" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- 한국 포커스 -->
+  <div class="card col-full" style="animation-delay:.38s;background:linear-gradient(135deg,rgba(192,40,42,.05) 0%,#ffffff 100%);">
+    <div class="card-glow orange"></div>
+    <div class="section-label">KOREA FOCUS</div>
+    <div class="card-title">🇰🇷 한국의 현주소</div>
+    <div class="korea-grid">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--accent4);margin-bottom:10px;">✅ 강점</div>
+        <ul style="font-size:12px;color:var(--text-muted);line-height:2;list-style:none;">
+          <li>● 삼성·현대·LG 대기업 동시 진출</li>
+          <li>● 로보티즈 — 글로벌 4위 액추에이터</li>
+          <li>● KAIST·서울대 세계적 연구 기반</li>
+          <li>● 반도체·배터리·제조 밸류체인</li>
+          <li>● K-휴머노이드 연합 40개사+ 결집</li>
+          <li>● 로봇 상장사 시총 27조원 돌파</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px;">📌 현재 위치</div>
+        <ul style="font-size:12px;color:var(--text-muted);line-height:2;list-style:none;">
+          <li>● 레인보우 RB-Y1 — 연구·파일럿</li>
+          <li>● 로보티즈 AI Worker — CJ MOU</li>
+          <li>● 현대차 — BD 아틀라스 PoC 중</li>
+          <li>● 삼성 — 2026년 자체 모델 출시</li>
+          <li>● 정부 목표: 2028 상용화, 2030 Top3</li>
+          <li>● 대부분 TRL 6~7 수준</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--accent2);margin-bottom:10px;">⚠️ 과제</div>
+        <ul style="font-size:12px;color:var(--text-muted);line-height:2;list-style:none;">
+          <li>● AI SW 역량 — 미·중 대비 격차</li>
+          <li>● 스타트업 생태계 초기 단계</li>
+          <li>● 대기업 의존도 高</li>
+          <li>● 감속기·특수 센서 해외 의존</li>
+          <li>● 중국 저가 공세 대응 전략 필요</li>
+          <li>● 노동 규제·사회적 수용성</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">SOURCES: Bain &amp; Company · MarketsandMarkets · Morgan Stanley · IDTechEx · 한국수출입은행 · Company Reports — Feb 2026</div>
+
+<!-- ════════ 모달 ════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top-bar"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════
+// 회사 상세 데이터
+// ═══════════════════════════════
+const COMPANIES = {
+  tesla: {
+    flag:'🇺🇸', name:'Tesla', country:'미국 · 캘리포니아', robot:'Optimus Gen 2 / Gen 3',
+    badges:[['FSD 기반 AI','b-blue'],['목표 $20~30K','b-orange'],['자체 액추에이터','b-purple'],['대량생산 지향','b-blue']],
+    desc:'Tesla의 Optimus는 자사 FSD(Full Self-Driving) 신경망을 로봇에 그대로 적용한 것이 핵심 전략입니다. Gen 2는 57kg 몸체에 40 DoF, 11 DoF/hand를 갖추고 2024~2025년 프리몬트 공장에서 배터리 셀 분류 작업을 수행했습니다. Gen 3는 설계를 대폭 재조정 중이며 2026년 재배포를 목표로 합니다. Elon Musk는 "Optimus가 Tesla의 최대 사업이 될 것"이라 공언했으며, 목표 판매가는 $20,000~$30,000입니다.',
+    stats:[{val:'57kg',lbl:'무게'},{val:'40 DoF',lbl:'관절 자유도'},{val:'$20~30K',lbl:'목표가'}]
+  },
+  bd: {
+    flag:'🇺🇸', name:'Boston Dynamics', country:'미국 · 현대차 자회사', robot:'Atlas (Electric)',
+    badges:[['30년+ 연구','b-blue'],['56 DoF','b-purple'],['CES 2026 양산','b-green'],['~$140K','b-orange']],
+    desc:'1992년 MIT 스핀오프로 설립, 30년 이상 레거시를 보유한 로봇 강자입니다. 2024년 유압식 Atlas를 은퇴시키고 완전 전동화된 Electric Atlas를 공개했습니다. 56 DoF의 고자유도로 백플립·파쿠르를 수행하며, 50kg 물체를 들어올릴 수 있습니다. CES 2026에서 양산 버전을 공개했으며, Hyundai RMAC·Google DeepMind에 2026년 공급이 확정되었습니다.',
+    stats:[{val:'56 DoF',lbl:'관절 자유도'},{val:'50kg',lbl:'최대 리프팅'},{val:'~$140K',lbl:'추정 가격'}]
+  },
+  figure: {
+    flag:'🇺🇸', name:'Figure AI', country:'미국 · 캘리포니아', robot:'Figure 02 / Figure 03',
+    badges:[['OpenAI 파트너','b-blue'],['$700M+ 조달','b-purple'],['BMW 파일럿','b-orange'],['$39.5B 밸류','b-green']],
+    desc:'2022년 창업 후 Microsoft·Nvidia·OpenAI·Bezos Expeditions 등 빅테크로부터 $700M 이상을 조달했습니다. Figure 02로 BMW 스파턴버그 공장 파일럿을 성공시켰으며 속도 4배, 정확도 7배 향상을 달성했습니다. Figure 03는 2.3kWh 배터리로 5시간 구동이 가능하며, 전신 자율 동작 모델 Helix 02를 탑재했습니다. $39.5B 밸류에이션으로 추가 펀딩을 추진 중입니다.',
+    stats:[{val:'$700M+',lbl:'총 조달액'},{val:'5시간',lbl:'Figure 03 구동'},{val:'$39.5B',lbl:'목표 밸류'}]
+  },
+  agility: {
+    flag:'🇺🇸', name:'Agility Robotics', country:'미국 · 오리건', robot:'Digit',
+    badges:[['RaaS 선구자','b-green'],['역관절 다리','b-blue'],['GXO·Toyota','b-orange'],['연 1만대 목표','b-purple']],
+    desc:'역관절(역조류 다리) 구조의 Digit 로봇으로 좁은 공간 최적화를 달성했습니다. 2024년 GXO 조지아 물류창고에 상용 투입되며 세계 최초 인간형 로봇 상용 물류 배포를 달성했습니다. RaaS(Robot-as-a-Service) 비즈니스 모델을 업계 최초로 도입했으며, Toyota Canada 공장에도 7대 이상 공급 계약을 체결했습니다. 오리건 공장에서 연 1만대 양산을 목표로 합니다.',
+    stats:[{val:'TRL 8~9',lbl:'기술 성숙도'},{val:'연 1만대',lbl:'양산 목표'},{val:'RaaS',lbl:'비즈니스 모델'}]
+  },
+  apptronik: {
+    flag:'🇺🇸', name:'Apptronik', country:'미국 · 텍사스', robot:'Apollo',
+    badges:[['$935M+ Series A','b-blue'],['NASA 출신','b-purple'],['Mercedes 파트너','b-green']],
+    desc:'NASA·DARPA 로봇 프로젝트 출신 팀이 창업한 텍사스 스타트업입니다. 2026년 2월 $520M을 추가 조달해 Series A 총액이 $935M을 초과했습니다. Apollo 로봇으로 Mercedes-Benz·GXO 파일럿을 진행 중이며 양산 스케일업을 가속하고 있습니다. 제조·물류 분야 특화 전략으로 시장을 공략합니다.',
+    stats:[{val:'$935M+',lbl:'Series A 규모'},{val:'Apollo',lbl:'주요 모델'},{val:'2026',lbl:'양산 확대 목표'}]
+  },
+  unitree: {
+    flag:'🇨🇳', name:'Unitree Robotics', country:'중국 · 항저우', robot:'G1 / H1',
+    badges:[['$16K 최저가','b-green'],['연구 플랫폼','b-blue'],['2026 1~2만대','b-purple'],['쿵후 공연','b-orange']],
+    desc:'세계 최저가 양산 휴머노이드를 출시해 시장을 파괴하고 있습니다. G1은 130cm, $16,000로 연구자·개발자들이 가장 쉽게 접근할 수 있는 플랫폼입니다. 2026년 춘제 CCTV 생방송에서 쿵후 공연을 선보여 화제를 모았습니다. 2025년 약 5,500대를 출하했고 2026년 1~2만대를 목표로 합니다.',
+    stats:[{val:'$16K',lbl:'G1 가격'},{val:'130cm',lbl:'키'},{val:'1~2만대',lbl:'2026년 목표'}]
+  },
+  ubtech: {
+    flag:'🇨🇳', name:'UBTECH Robotics', country:'중국 · 선전 (홍콩 상장)', robot:'Walker S / S2',
+    badges:[['BYD 공장 투입','b-purple'],['$37M 국경','b-orange'],['홍콩 상장','b-green'],['국경 순찰','b-blue']],
+    desc:'중국 최초 상장 휴머노이드 기업으로 홍콩 거래소에 상장되어 있습니다. Walker S가 BYD·동펑 자동차 생산 라인에 실전 투입되어 부품 조립·이송 업무를 수행 중입니다. 국경 순찰 계약 $37M을 체결하며 산업과 공공 분야 모두로 확장했습니다. Walker S2로 2세대 진화하며 다관절 손 포함 풀바디 제어를 구현했습니다.',
+    stats:[{val:'Walker S',lbl:'주력 모델'},{val:'$37M',lbl:'국경 계약'},{val:'BYD·동펑',lbl:'주요 고객'}]
+  },
+  agibot: {
+    flag:'🇨🇳', name:'AgiBot (애지봇)', country:'중국 · 상하이', robot:'Lingxi X2',
+    badges:[['LG·미래에셋 투자','b-green'],['자전거 라이딩','b-purple'],['감정 인식 AI','b-blue'],['28 DoF','b-orange']],
+    desc:'Lingxi X2가 자전거·킥보드·호버보드를 타는 영상으로 글로벌 바이럴을 기록했습니다. 얼굴 표정과 감정을 인식하는 AI를 탑재해 사람과의 자연스러운 상호작용을 구현합니다. LG전자·미래에셋이 전략 투자자로 참여했습니다. 28 DoF 풀바디에 실리콘 라이트 모션 언어 모델(Silicon Light MLM)을 탑재했습니다.',
+    stats:[{val:'28 DoF',lbl:'관절 자유도'},{val:'Lingxi X2',lbl:'주요 모델'},{val:'LG·미래에셋',lbl:'전략 투자'}]
+  },
+  rainbow: {
+    flag:'🇰🇷', name:'레인보우로보틱스', country:'한국 · 대전 (KAIST 창업)', robot:'RB-Y1 / Hubo',
+    badges:[['삼성 35% 인수','b-kr'],['KAIST 창업','b-blue'],['2026 양산 예정','b-green'],['VLA 95%','b-purple']],
+    desc:'KAIST 휴보랩 연구진이 2011년 창업한 국내 대표 휴머노이드 기업입니다. 삼성전자가 2024년 최대주주로 편입되며 강력한 지원을 받게 되었습니다. 모바일 양팔 휴머노이드 RB-Y1을 출시하고, VLA(비전-언어-행동) 모델 기반 동작 성공률 95%를 달성했습니다. CJ대한통운과 물류 로봇 MOU를 체결했으며 2026년 양산 모델 출시를 목표합니다.',
+    stats:[{val:'95%',lbl:'VLA 성공률'},{val:'8.5조원',lbl:'시가총액'},{val:'삼성 35%',lbl:'주요 주주'}]
+  },
+  robotis: {
+    flag:'🇰🇷', name:'로보티즈', country:'한국 · 서울', robot:'AI Worker / Dynamixel',
+    badges:[['글로벌 4위','b-kr'],['Tesla·BD 공급','b-blue'],['MIT 협업','b-purple'],['CJ 물류','b-green']],
+    desc:'다이나믹셀(Dynamixel) 액추에이터는 Tesla·Boston Dynamics·Agility·Unitree 등 전 세계 주요 휴머노이드 기업에 공급되는 글로벌 4위 제품입니다. MIT와 Physical AI 공동개발을 진행하며, 자체 AI Worker 휴머노이드를 공개하고 CJ대한통운과 물류 상용화 협약을 체결했습니다. 시가총액 2.6조원으로 국내 로봇 핵심 공급망 역할을 합니다.',
+    stats:[{val:'글로벌 4위',lbl:'액추에이터'},{val:'2.6조원',lbl:'시가총액'},{val:'MIT',lbl:'공동개발'}]
+  },
+  neura: {
+    flag:'🇩🇪', name:'Neura Robotics', country:'독일 · 메칭겐', robot:'4NE-1 / Mini',
+    badges:[['IFA 2025 공개','b-purple'],['Neuraverse SW','b-blue'],['유럽 유일 Top','b-green'],['촉각 피부','b-orange']],
+    desc:'유럽에서 유일하게 글로벌 Top 플레이어로 꼽히는 독일 스타트업입니다. Neuraverse 소프트웨어 플랫폼을 통해 다중 환경에서 빠른 학습이 가능합니다. IFA 2025 베를린에서 4NE-1 쇼케이스를 진행했으며, 촉각 피부 센서를 탑재해 섬세한 물체 조작이 가능합니다. 의료·복지·산업 복합 활용을 지향합니다.',
+    stats:[{val:'4NE-1',lbl:'주요 모델'},{val:'유럽 1위',lbl:'경쟁 위치'},{val:'촉각 센서',lbl:'차별점'}]
+  },
+  '1x': {
+    flag:'🇳🇴', name:'1X Technologies', country:'노르웨이 · 드라멘', robot:'NEO Gamma',
+    badges:[['가정용 선구자','b-purple'],['$100M+ 조달','b-blue'],['2026 배송','b-green'],['안전 최우선','b-orange']],
+    desc:'가정용 휴머노이드 시장을 개척하는 노르웨이 스타트업입니다. NEO Gamma는 세계 최초로 대규모 가정 베타 테스트를 진행하며, 2025년 수백~수천 가정을 목표로 합니다. 안전 최우선 설계 원칙을 고수하며, 2026년 정식 배송을 예정하고 있습니다. 가정 내 일상 보조 작업에 특화된 인터페이스를 개발 중입니다.',
+    stats:[{val:'NEO Gamma',lbl:'주요 모델'},{val:'TRL 5~6',lbl:'성숙도'},{val:'2026',lbl:'배송 목표'}]
+  }
+};
+
+function openModal(id) {
+  const d = COMPANIES[id];
+  if (!d) return;
+  const badges = d.badges.map(([t,c])=>`<span class="badge ${c}">${t}</span>`).join('');
+  const stats = d.stats.map(s=>`<div class="modal-stat"><div class="modal-stat-val">${s.val}</div><div class="modal-stat-lbl">${s.lbl}</div></div>`).join('');
+  document.getElementById('modalContent').innerHTML = `
+    <span class="modal-flag">${d.flag}</span>
+    <div class="modal-name">${d.name}</div>
+    <div class="modal-sub">${d.country}</div>
+    <div class="modal-robot">${d.robot}</div>
+    <div class="modal-badges">${badges}</div>
+    <div class="modal-divider"></div>
+    <div class="modal-section-title">OVERVIEW</div>
+    <div class="modal-desc">${d.desc}</div>
+    <div class="modal-stats-row">${stats}</div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ═══════════════════════════════
+// 국가 필터
+// ═══════════════════════════════
+function filterCompanies(filter, btn) {
+  // 버튼 active 상태
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // 카드 필터
+  document.querySelectorAll('.co-card').forEach(card => {
+    const country = card.dataset.country;
+    if (filter === 'all' || country === filter) {
+      card.classList.remove('hidden');
+      card.style.animation = 'riseUp .4s ease both';
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// ═══════════════════════════════
+// 퀴즈
+// ═══════════════════════════════
+const QUIZ = [
+  {
+    q: "세계 최초로 상용 물류 창고에 인간형 로봇을 투입한 기업은?",
+    opts: ["Tesla (Optimus)", "Agility Robotics (Digit)", "Boston Dynamics (Atlas)", "Figure AI (Figure 02)"],
+    ans: 1,
+    fb: "✅ 정답! Agility Robotics의 Digit이 GXO 조지아 물류창고에 투입되며 세계 최초 상용 인간형 로봇 물류 배포를 달성했습니다. RaaS(Robot-as-a-Service) 계약 모델도 함께 도입해 업계 선례를 만들었습니다."
+  },
+  {
+    q: "2025년 기준 세계에서 가장 저렴한 양산 휴머노이드 로봇의 가격은?",
+    opts: ["약 $5,000 (Unitree Mini)", "약 $16,000 (Unitree G1)", "약 $30,000 (Tesla Optimus)", "약 $50,000 (Figure 02)"],
+    ans: 1,
+    fb: "✅ 정답! Unitree G1이 $16,000로 세계 최저가 양산 휴머노이드 타이틀을 보유합니다. 2026년 춘제 CCTV 쿵후 공연으로도 화제를 모았으며, 2026년 1~2만대 출하를 목표합니다."
+  },
+  {
+    q: "삼성전자가 2024년 최대주주로 편입한 한국 휴머노이드 로봇 기업은?",
+    opts: ["로보티즈", "현대로보틱스", "레인보우로보틱스", "두산로보틱스"],
+    ans: 2,
+    fb: "✅ 정답! 레인보우로보틱스는 KAIST 휴보랩 연구진이 창업한 회사로, 삼성전자가 2024년 35% 지분을 확보하며 최대주주가 되었습니다. VLA 모델 기반 동작 성공률 95%를 달성하고 2026년 양산을 목표합니다."
+  },
+  {
+    q: "글로벌 휴머노이드 로봇 시장에서 2022~2024년 신모델 공개 비중이 약 61%에 달하는 나라는?",
+    opts: ["🇺🇸 미국", "🇯🇵 일본", "🇰🇷 한국", "🇨🇳 중국"],
+    ans: 3,
+    fb: "✅ 정답! 중국은 66개 주요 기업 중 40개사가 신모델을 공개해 61%를 차지했습니다. 부품 공급망의 70%도 장악하며 '수량 공세'와 '저가 전략'으로 글로벌 시장을 빠르게 잠식하고 있습니다."
+  },
+  {
+    q: "Tesla Optimus의 장기 목표 판매가는 얼마인가?",
+    opts: ["$5,000~$10,000", "$20,000~$30,000", "$50,000~$70,000", "$100,000 이상"],
+    ans: 1,
+    fb: "✅ 정답! Elon Musk는 Optimus의 목표 판매가를 $20,000~$30,000으로 밝혔습니다. 현재 산업용 휴머노이드가 $100K 이상인 것을 감안하면 게임체인저가 될 수 있습니다. 다만 Gen 3 설계 재조정으로 일정이 지연 중입니다."
+  }
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = QUIZ[qIdx];
+  document.getElementById('quizQ').textContent = `Q${qIdx+1}. ${q.q}`;
+  document.getElementById('quizOpts').innerHTML = q.opts.map((o,i)=>
+    `<button class="quiz-opt" onclick="answerQ(${i})">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join('');
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNextBtn').disabled = true;
+  document.getElementById('quizProgFill').style.width = (qIdx / QUIZ.length * 100) + '%';
+  document.getElementById('quizProgText').textContent = `${qIdx} / ${QUIZ.length}`;
+  answered = false;
+}
+
+function answerQ(i) {
+  if (answered) return;
+  answered = true;
+  const q = QUIZ[qIdx];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  if (i === q.ans) {
+    opts[i].classList.add('correct');
+    score++;
+    document.getElementById('quizFeedback').className = 'quiz-feedback correct show';
+    document.getElementById('quizFeedback').innerHTML = q.fb;
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    document.getElementById('quizFeedback').className = 'quiz-feedback wrong show';
+    document.getElementById('quizFeedback').innerHTML = `❌ 오답! 정답은 "${q.opts[q.ans]}"입니다.<br><br>${q.fb}`;
+  }
+  document.getElementById('quizScoreBadge').textContent = `점수: ${score}`;
+  document.getElementById('quizNextBtn').disabled = false;
+  document.getElementById('quizNextBtn').textContent = qIdx < QUIZ.length - 1 ? '다음 →' : '결과 보기 →';
+}
+
+function nextQuestion() {
+  qIdx++;
+  if (qIdx < QUIZ.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizProgFill').style.width = '100%';
+  document.getElementById('quizProgText').textContent = `${QUIZ.length} / ${QUIZ.length}`;
+  document.getElementById('quizBody').style.display = 'none';
+  const pct = Math.round(score / QUIZ.length * 100);
+  const msg = score === 5 ? '🏆 완벽합니다! 휴머노이드 로봇 전문가 수준이에요!' :
+              score >= 3 ? '👍 훌륭해요! 휴머노이드 로봇에 대한 높은 이해도를 가지고 있습니다.' :
+              '📚 조금 더 공부가 필요해요. 위 인포그래픽을 다시 살펴보세요!';
+  document.getElementById('quizResult').innerHTML = `
+    <div class="quiz-result-score">${score}<span class="quiz-result-total"> / ${QUIZ.length}</span></div>
+    <div style="font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);margin:8px 0;">${pct}% 정답률</div>
+    <div class="quiz-result-msg">${msg}</div>
+    <button class="quiz-restart" onclick="restartQuiz()">↺ 다시 도전</button>
+  `;
+  document.getElementById('quizResult').style.display = 'block';
+}
+
+function restartQuiz() {
+  qIdx = 0; score = 0;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizBody').style.display = 'block';
+  renderQuestion();
+  document.getElementById('quizScoreBadge').textContent = '점수: 0';
+}
+
+// 초기화
+renderQuestion();
+</script>
+
+<!-- ════ THREE.JS 3D GLOBE ════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+
+const COUNTRIES = [
+  {
+    id: 'cn', flag: '🇨🇳', name: '중국', tag: '신모델 61%',
+    sub: '신모델 공개 1위 · 부품공급망 70%',
+    pct: 90, barColor: 'linear-gradient(90deg,#c8302f,#e8603f)',
+    desc: '신모델 공개 1위 (40/66사). 부품 공급망 70% 장악. 정부 2025년 양산·2027년 글로벌 지배 목표. Unitree 저가 공세 + UBTECH 산업 투입으로 시장 선점 가속화.',
+    lat: 27, lon: 97, color: 0xc8302f, size: 0.055
+  },
+  {
+    id: 'us', flag: '🇺🇸', name: '미국', tag: '기술 선도',
+    sub: 'Tesla · BD · Figure · Agility',
+    pct: 70, barColor: 'linear-gradient(90deg,#b02020,#d94040)',
+    desc: 'Tesla·Boston Dynamics·Figure·Agility 등 기술 최선두. $2.5B VC 유입. Nvidia GR00T 플랫폼이 생태계 핵심. 트럼프 정부 전략 산업 지정.',
+    lat: 30, lon: -105, color: 0x3060c0, size: 0.05
+  },
+  {
+    id: 'kr', flag: '🇰🇷', name: '한국', tag: '급추격',
+    sub: 'K-휴머노이드 연합 · 1조원 투자',
+    pct: 48, barColor: 'linear-gradient(90deg,#e84060,#c8302f)',
+    desc: 'K-휴머노이드 연합 40개사+. 정부 1조원 투자. 삼성·현대·LG 동시 진출. 로보티즈 글로벌 액추에이터 4위 공급. 2028 상용화, 2030 글로벌 Top3 목표.',
+    lat: 29, lon: 119, color: 0x20a060, size: 0.042
+  },
+  {
+    id: 'jp', flag: '🇯🇵', name: '일본', tag: '제조 강점',
+    sub: 'Toyota TRI · BD 파트너십',
+    pct: 40, barColor: 'linear-gradient(90deg,#d06020,#e08030)',
+    desc: 'Toyota TRI·Boston Dynamics 파트너십. 자동차 OEM 연계 강점. Kawada NEXTAGE Fillie. Hyundai BD 인수로 간접 기술 확보. 제조 로봇 강국에서 휴머노이드로 전환 중.',
+    lat: 28, lon: 130, color: 0xd06020, size: 0.038
+  },
+  {
+    id: 'de', flag: '🇩🇪', name: '독일/유럽', tag: '후발 추격',
+    sub: 'Neura Robotics · BMW · Mercedes',
+    pct: 30, barColor: 'linear-gradient(90deg,#8040a0,#a060c0)',
+    desc: 'Neura Robotics(독일)가 유일한 유럽 Top 플레이어. BMW·Mercedes는 미국 스타트업 파트너십으로 보완. PAL Robotics(스페인) 연구용 활동.',
+    lat: 43, lon: 2, color: 0x8040a0, size: 0.036
+  }
+];
+
+const canvas = document.getElementById('globeCanvas');
+if (!canvas) return;
+
+function resize() {
+  const W = canvas.parentElement.clientWidth;
+  const H = 280;
+  canvas.width = W * window.devicePixelRatio;
+  canvas.height = H * window.devicePixelRatio;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  return [W, H];
+}
+let [W, H] = resize();
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+camera.position.z = 2.7;
+
+// ── Lighting
+// 환경광 — 전체 밝기 기반
+scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+// 주광: 왼쪽 위 사선 — 정면을 피해 대륙/바다 구분 유지
+const sun = new THREE.DirectionalLight(0xfff8f0, 0.55);
+sun.position.set(-4, 3, 1);
+scene.add(sun);
+// 보조광: 오른쪽에서 살짝 채움
+const fill = new THREE.DirectionalLight(0xeef4ff, 0.3);
+fill.position.set(4, 0, 2);
+scene.add(fill);
+// 림라이트 — 구 윤곽 강조
+const rim = new THREE.DirectionalLight(0xddeeff, 0.15);
+rim.position.set(0, 0, -4);
+scene.add(rim);
+
+// ════════════════════════════════════════
+// ACCURATE WORLD MAP via fetch GeoJSON
+// ════════════════════════════════════════
+// === 직접 임베드된 세계지도 텍스처 ===
+const WORLD_MAP_B64 = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAIABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7booor7M/PwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAopcL6n8qML6n8qAEopcL6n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5b2ogVVXAwO1fU4Wk6MbSZ8ji60a03yosgcUd6fBBJPIscSNI7cBVHJqW40+6tImlmgeONX8su3QN6V0cyTs2cKi2rpEFFIGB6UtUSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUhGaWigCJreN+WQE0qwRp91APoKkooAQDFLRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAlIVOQQSGHII4INOooA7HSviZHaW6QarbyybRg3EShgR2yvXP0rkvG/j7VdR1mW00uSK208ABZLdQXmUjqWPTqeB+NRbR6U3yUznaM+uK444SlGfOkehLG1ZQ9m2Z2kWDWcPzHnt7Vor1pwUCjGK7Dgbu7gGeNtyOyNjGVODiqstu87KXmd9o2qGOdo9B6VbopWQXI4o9igZzxipKKKYgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==';
+
+
+
+// ── Globe mesh (텍스처는 이미지 로드 후 적용)
+const globeGeo = new THREE.SphereGeometry(1, 72, 72);
+const globeMat = new THREE.MeshLambertMaterial({ color: 0xb0d4f0 });
+const globeMesh = new THREE.Mesh(globeGeo, globeMat);
+scene.add(globeMesh);
+
+// 세계지도 이미지 텍스처 로드
+const mapImg = new Image();
+mapImg.onload = () => {
+  const tex = new THREE.Texture(mapImg);
+  tex.needsUpdate = true;
+  globeMat.map = tex;
+  globeMat.color.set(0xffffff);
+  globeMat.needsUpdate = true;
+};
+mapImg.src = WORLD_MAP_B64;
+
+// ── Atmosphere
+const atmoGeo = new THREE.SphereGeometry(1.05, 32, 32);
+const atmoMat = new THREE.MeshLambertMaterial({ color: 0xaaccff, transparent: true, opacity: 0.07, side: THREE.BackSide });
+scene.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+// ── lat/lon → Vector3
+function latLonToVec3(lat, lon, r=1) {
+  const phi   = (90 - lat)  * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+     r * Math.cos(phi),
+     r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+// ── Markers
+const markerGroup = new THREE.Group();
+scene.add(markerGroup);
+const markerDots = [];
+
+COUNTRIES.forEach((c, i) => {
+  const pos = latLonToVec3(c.lat, c.lon, 1.015);
+
+  // Outer pulse ring
+  const ringGeo = new THREE.RingGeometry(0.03, 0.045, 20);
+  const ringMat = new THREE.MeshBasicMaterial({ color: c.color, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.copy(pos);
+  ring.lookAt(pos.clone().multiplyScalar(2));
+  ring.userData = { isRing: true, countryIdx: i };
+  markerGroup.add(ring);
+
+  // Dot
+  const dotGeo = new THREE.SphereGeometry(0.024, 14, 14);
+  const dotMat = new THREE.MeshLambertMaterial({ color: c.color });
+  const dot = new THREE.Mesh(dotGeo, dotMat);
+  dot.position.copy(pos);
+  dot.userData = { countryIdx: i };
+  markerGroup.add(dot);
+  markerDots.push(dot);
+
+  // Short spike
+  const spikeGeo = new THREE.CylinderGeometry(0.003, 0.008, 0.055, 6);
+  const spikeMat = new THREE.MeshLambertMaterial({ color: c.color, transparent: true, opacity: 0.65 });
+  const spike = new THREE.Mesh(spikeGeo, spikeMat);
+  spike.position.copy(pos.clone().multiplyScalar(0.975));
+  spike.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), pos.clone().normalize());
+  markerGroup.add(spike);
+});
+
+// ── Drag state
+let isDragging = false, lastX = 0, lastY = 0;
+let velX = 0, velY = 0;
+let rotX = 0.0, rotY = -3.4;  // start facing China/Asia
+
+canvas.addEventListener('mousedown', e => {
+  isDragging = true; lastX = e.clientX; lastY = e.clientY;
+  velX = 0; velY = 0;
+  canvas.style.cursor = 'grabbing';
+});
+window.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  velX = (e.clientX - lastX) * 0.009;
+  velY = (e.clientY - lastY) * 0.009;
+  rotY += velX; rotX += velY;
+  rotX = Math.max(-1.4, Math.min(1.4, rotX));
+  lastX = e.clientX; lastY = e.clientY;
+});
+window.addEventListener('mouseup', () => { isDragging = false; canvas.style.cursor = 'grab'; });
+
+canvas.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  isDragging = true; lastX = t.clientX; lastY = t.clientY; velX = 0; velY = 0;
+}, { passive: false });
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  velX = (t.clientX - lastX) * 0.009;
+  velY = (t.clientY - lastY) * 0.009;
+  rotY += velX; rotX += velY;
+  rotX = Math.max(-1.4, Math.min(1.4, rotX));
+  lastX = t.clientX; lastY = t.clientY;
+}, { passive: false });
+canvas.addEventListener('touchend', () => { isDragging = false; });
+
+// ── Raycaster hover
+const raycaster = new THREE.Raycaster();
+const mouse2 = new THREE.Vector2();
+let hoveredIdx = -1;
+
+canvas.addEventListener('mousemove', e => {
+  if (isDragging) return;
+  const rect = canvas.getBoundingClientRect();
+  mouse2.x = ((e.clientX - rect.left) / rect.width)  *  2 - 1;
+  mouse2.y = -((e.clientY - rect.top)  / rect.height) *  2 + 1;
+  raycaster.setFromCamera(mouse2, camera);
+  const hits = raycaster.intersectObjects(markerDots);
+  if (hits.length > 0) {
+    const idx = hits[0].object.userData.countryIdx;
+    if (idx !== hoveredIdx) { hoveredIdx = idx; showCountry(idx); }
+    canvas.style.cursor = 'pointer';
+  } else {
+    hoveredIdx = -1;
+    canvas.style.cursor = 'grab';
+  }
+});
+
+function showCountry(idx) {
+  const c = COUNTRIES[idx];
+  document.getElementById('panelDefault').style.display = 'none';
+  document.getElementById('panelContent').style.display = 'block';
+  document.getElementById('panelFlag').textContent = c.flag;
+  document.getElementById('panelName').textContent = c.name;
+  document.getElementById('panelTag').textContent  = c.tag;
+  document.getElementById('panelSub').textContent  = c.sub;
+  document.getElementById('panelDesc').textContent = c.desc;
+  const bar = document.getElementById('panelBar');
+  bar.style.width = '0%';
+  bar.style.background = c.barColor;
+  setTimeout(() => { bar.style.width = c.pct + '%'; }, 50);
+}
+
+// ── Country chips
+const chipsEl = document.getElementById('countryChips');
+COUNTRIES.forEach((c, i) => {
+  const chip = document.createElement('button');
+  chip.textContent = c.flag + ' ' + c.name;
+  chip.style.cssText = 'font-size:11px;padding:5px 12px;border-radius:999px;border:1px solid #e0c0c0;background:#fff8f8;color:#6b3a3a;cursor:pointer;font-family:inherit;transition:all .2s;';
+  chip.addEventListener('mouseenter', () => {
+    chip.style.cssText += 'background:rgba(192,40,42,.1);border-color:#c0282a;color:#c0282a;';
+    showCountry(i);
+    spinToCountry(i);
+  });
+  chip.addEventListener('mouseleave', () => {
+    chip.style.cssText = 'font-size:11px;padding:5px 12px;border-radius:999px;border:1px solid #e0c0c0;background:#fff8f8;color:#6b3a3a;cursor:pointer;font-family:inherit;transition:all .2s;';
+  });
+  chipsEl.appendChild(chip);
+});
+
+function spinToCountry(idx) {
+  const c = COUNTRIES[idx];
+  const targetY = Math.PI / 2 - (c.lon + 180) * Math.PI / 180;
+  const targetX = c.lat * Math.PI / 180 * 0.85;
+  const startY = rotY, startX = rotX;
+  const t0 = performance.now();
+  (function animSpin(t) {
+    const p = Math.min((t - t0) / 700, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    rotY = startY + (targetY - startY) * ease;
+    rotX = startX + (targetX - startX) * ease;
+    if (p < 1) requestAnimationFrame(animSpin);
+  })(performance.now());
+}
+
+// ── Pulse animation
+let tick = 0;
+function animateMarkers() {
+  tick += 0.04;
+  markerGroup.children.forEach(m => {
+    if (m.userData.isRing) {
+      const phase = tick + m.userData.countryIdx * 0.9;
+      m.material.opacity = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(phase));
+      const s = 1 + 0.3 * (0.5 + 0.5 * Math.sin(phase));
+      m.scale.set(s, s, s);
+    }
+    if (m.geometry && m.geometry.type === 'SphereGeometry') {
+      const isHov = m.userData.countryIdx === hoveredIdx;
+      const target = isHov ? 1.8 : 1.0;
+      m.scale.lerp(new THREE.Vector3(target, target, target), 0.15);
+    }
+  });
+}
+
+// ── Render loop — NO auto-rotate
+function animate() {
+  requestAnimationFrame(animate);
+  if (!isDragging) {
+    // Momentum only — no auto rotation
+    velX *= 0.88;
+    velY *= 0.88;
+    rotY += velX;
+    rotX += velY;
+    rotX = Math.max(-1.4, Math.min(1.4, rotX));
+  }
+  globeMesh.rotation.set(rotX, rotY, 0);
+  markerGroup.rotation.set(rotX, rotY, 0);
+  animateMarkers();
+  renderer.render(scene, camera);
+}
+animate();
+
+// ── Resize handler
+window.addEventListener('resize', () => {
+  [W, H] = resize();
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+  renderer.setSize(W, H);
+});
+
+})();
+</script>
+
+</body>
+</html>
